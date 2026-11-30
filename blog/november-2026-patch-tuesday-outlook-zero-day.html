@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <title>November 2026 Patch Tuesday: Outlook Vulnerability Already Being Used in Attacks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Microsoft's November 2026 Patch Tuesday fixed an Outlook vulnerability that attackers were already exploiting. What this means for small businesses and schools using Microsoft 365.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://cyberalsolutions.com/blog/november-2026-patch-tuesday-outlook-zero-day.html">
+  <meta property="og:site_name" content="Cyberal Solutions">
+  <meta property="og:title" content="November 2026 Patch Tuesday: Outlook Vulnerability Already Being Used in Attacks">
+  <meta property="og:description" content="Microsoft fixed a serious Outlook bug that was already being exploited before the patch shipped. Here is what small teams need to know and do about it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cyberalsolutions.com/blog/november-2026-patch-tuesday-outlook-zero-day.html">
+  <meta property="og:image" content="https://cyberalsolutions.com/images/blog/Village.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-11-24">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="November 2026 Patch Tuesday: Outlook Vulnerability Already Being Used in Attacks">
+  <meta name="twitter:description" content="Microsoft fixed a serious Outlook bug that was already being exploited before the patch shipped. Here is what small teams need to know and do about it.">
+  <meta name="twitter:image" content="https://cyberalsolutions.com/images/blog/Village.jpg">
+  <link rel="stylesheet" href="../plugins/themify-icons/themify-icons.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.min.css" media="screen">
+  <link rel="stylesheet" href="../css/custom.min.css" media="screen">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "November 2026 Patch Tuesday: Outlook Vulnerability Already Being Used in Attacks",
+      "description": "Microsoft fixed a serious Outlook bug that was already being exploited before the patch shipped. What small teams need to know and do about it.",
+      "image": "https://cyberalsolutions.com/images/blog/Village.jpg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cyberal Solutions",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cyberalsolutions.com/images/logo.png"
+        }
+      },
+      "datePublished": "2026-11-24",
+      "dateModified": "2026-11-24",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://cyberalsolutions.com/blog/november-2026-patch-tuesday-outlook-zero-day.html"
+      }
+    }
+  </script>
+  <script src="/js/include-partials.js" defer></script>
+</head>
+<body id="body">
+  <div data-include="/partials/header.html"></div>
+<section class="blog-post">
+  <div class="blog-post__header">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-sm text-primary font-semibold">Insights</p>
+        <h1>November 2026 Patch Tuesday: Outlook Zero-Day Actively Exploited</h1>
+        <div class="blog-post__meta">
+          <span>Tuesday, November 24, 2026</span>
+        </div>
+      </div>
+      <div class="blog-post__media">
+        <img src="../images/blog/Village.jpg" alt="An IT professional reviewing security alerts on a laptop in a modern office environment with colleagues nearby" loading="eager">
+      </div>
+    </div>
+  </div>
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto blog-post__body">
+      <div class="post-single-content">
+        <p>Microsoft released its monthly security updates this Tuesday, November 10, fixing over 1,094 vulnerabilities across its products. Among them is an Outlook vulnerability that Microsoft confirmed attackers were already using before the patch shipped. The flaw affects how Outlook handles external content from email attachments. For small businesses, schools, churches, and nonprofits running Microsoft 365, this matters directly.</p>
+
+        <h2>TL;DR</h2>
+        <p>Microsoft patched CVE-2026-124194 in November, an Outlook vulnerability that discloses NTLMv2 authentication hashes to attackers when users open specially crafted message files. The exploit was already being used in the wild when Microsoft released the fix. For a small business or school managing its own Microsoft 365 environment, apply the standard monthly Windows and Office updates immediately, verify phishing-resistant multi factor authentication is enabled for all accounts, and remember that preventing credential theft starts with verifying suspicious attachments before opening them. If you rely on someone else to manage your systems, ask them to confirm this specific vulnerability was addressed.</p>
+
+        <h2>The exploited Outlook flaw in plain English</h2>
+        <p>CVE-2026-124194 is rated as a spoofing vulnerability by Microsoft with a CVSS base score of 6.5 for the highest-impact scenarios. The flaw allows an unauthenticated attacker to send a specially crafted message file and convince a user to open it in Microsoft Outlook. When the file opens, Outlook connects to an attacker-controlled network location without displaying the usual external content warning. That connection discloses your NTLMv2 authentication hash to the attacker. With that hash, they can authenticate as you on internal systems that trust NTLM authentication.</p>
+        <p>Microsoft's advisory states that this vulnerability cannot be triggered through the Preview Pane — meaning simply hovering over an email attachment does not expose you. You must actually open the file in Outlook for the issue to take effect.</p>
+        <h2>Your practical checklist</h2>
+        <p>The patch is available as part of your standard monthly Windows and Office updates. However, relying on automated updates alone may not be enough if your organization manages dozens or hundreds of devices across different networks.</p>
+        <ul>
+          <li><strong>Update immediately.</strong> Install the latest Microsoft 365 and Windows updates as soon as they are available to you. For most users, this is automatic, but verify in Settings that Windows Update is running without errors.</li>
+          <li><strong>Verify phishing resistant MFA.</strong> NTLM hash theft is only one part of the attack chain. Your secondary defense should be strong authentication on your Microsoft accounts. Ensure all user accounts use phishing resistant multi factor authentication options like a security key or FIDO2 device, which are immune to password hash capture attacks.</li>
+          <li><strong>Block legacy authentication.</strong> If your organization uses on premise Active Directory or other services that support older authentication methods, disable those protocols where practical and migrate users to modern security key based authentication. This reduces the value of stolen NTLM hashes in certain attack scenarios.</li>
+          <li><strong>Maintain offline immutable backups.</strong> While this specific attack does not encrypt data like ransomware, it can lead to account compromise that results in data theft or misuse. Ensure you have backups that cannot be altered or deleted by attackers who gain access through any means.</li>
+          <li><strong>Monitor for unusual sign ins.</strong> After installing updates and changing credentials, review your Microsoft 365 admin center for any unexpected account activity that might indicate an attacker already captured credentials before the patch shipped.</li>
+        </ul>
+        <p>For organizations that rely on managed services or third parties:</p>
+        <ul>
+          <li><strong>Contact your IT provider to confirm they patched November updates by their deployment window.</strong> Ask specifically about CVE-2026-124194 if you prefer a focused question. Most vendors deploy these updates without delay when they are available, so this step is more routine than urgent unless there was a known outage.</li>
+          <li><strong>Remind your staff to use MFA for all accounts that offer it.</strong> Your email provider may support MFA as part of security settings. Confirm which users lack MFA and make corrections as needed.</li>
+        </ul>
+        <h2>Why this matters for small teams</h2>
+        <p>Small businesses, schools, and churches do not always have the same staff levels or resources dedicated to monitoring vendor advisories. For a team of one or two people, that is reasonable; most IT vendors prioritize their customers by size, so smaller organizations must keep on top of standard updates and apply them as soon as they are available. Missing a single update on a rarely used device can leave it as an accessible entry point for attackers who scan for unpatched software.</p>
+        <p>This particular flaw demonstrates why consistent patching beats heroics after a breach. The attack path relied on an already-known exploit that was in use before shipping a fix, which is why vendors mark certain flaws as exploited in the wild. The industry has limited tools to measure this signal precisely, but it generally means attackers found ways to use a vulnerability before the vendor could patch and announce a solution.</p>
+        <h2>Your checklist this month</h2>
+        <p>For small businesses, schools, churches, and nonprofits: this is why you keep systems current and backups offline. The good news is that Microsoft released the fix before widespread harm was observed, and automated updates will apply it to most users without intervention.</p>
+        <p>Your job is to verify those updates installed correctly on all systems, maintain strong authentication practices, and remember that every security patch addresses something someone has already tried to use against your organization. For a small business, school, or church: this is why you keep systems current and backups offline.</p>
+        <p>If you would like help verifying that every Windows machine receives Microsoft updates on schedule — including those easy to forget in back offices or seasonal spaces — we can review your current process during our free thirty-minute assessment. That conversation starts with our <a href="https://cyberalsolutions.com/?utm_source=blog&utm_medium=internal&utm_campaign=november-2026-patch-tuesday#contact">IT review</a>, and we have worked with similar organizations around Washington County throughout 2026.</p>
+        </div>
+    </div>
+  </div>
+</section><div data-include="/partials/footer.html"></div>
+        </body>
+        </html>
