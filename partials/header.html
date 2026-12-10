@@ -1,4 +1,32 @@
 <!-- Header Navigation -->
+<style>
+  /* Mobile navigation panel. Hidden by default; opened by body[data-mobile-menu-open],
+     which js/mobile-menu.js toggles. Scoped to #navigation so it cannot leak. */
+  #navigation { display: none; }
+  body[data-mobile-menu-open] #navigation { display: block; }
+  #navigation a {
+    display: block;
+    padding: 0.7rem 0.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 1rem;
+  }
+  #navigation a:hover { color: var(--primary, #0d6efd); }
+  #navigation .mobile-nav-cta {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 0.375rem;
+  }
+  /* Open/closed icon swap so the button visibly responds to being tapped. */
+  #mobile-menu .icon-close { display: none; }
+  body[data-mobile-menu-open] #mobile-menu .icon-open { display: none; }
+  body[data-mobile-menu-open] #mobile-menu .icon-close { display: block; }
+  /* Never show the mobile panel on desktop, even if the body attribute is stuck on. */
+  @media (min-width: 768px) {
+    #navigation { display: none !important; }
+  }
+</style>
 <header class="bg-base-200 shadow-sm">
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between py-4">
@@ -17,9 +45,21 @@
       <div class="md:hidden">
         <button id="mobile-menu" type="button" class="btn btn-ghost btn-square" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
           <span class="sr-only">Toggle navigation</span>
-          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          <svg aria-hidden="true" class="w-5 h-5 icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          <svg aria-hidden="true" class="w-5 h-5 icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
     </div>
+    <nav id="navigation" aria-label="Mobile navigation" class="md:hidden pb-4">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/services/">Services</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/break-fix/">Break/Fix Support</a>
+      <a href="/computer-repair/">Computer &amp; Laptop Repair</a>
+      <a href="/review/">Reviews</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
   </div>
 </header>
