@@ -95,5 +95,14 @@
     "used_on": "blog/when-the-ransomware-recovery-firm-is-the-scam.html",
     "downloaded": "2026-12-07",
     "note": "Cropped to 1200x630 for og:image"
+  },
+  "blog-hostile-harbor-login-screen.jpg": {
+    "source": "Pexels",
+    "id": 41507150,
+    "photographer": "Dan Davison",
+    "url": "https://www.pexels.com/photo/41507150/",
+    "used_on": "blog/hostile-harbor-microsoft-365-phishing-kit.html",
+    "downloaded": "2026-12-21",
+    "note": "Cropped to 1200x630 for og:image; alt text: Close-up of a digital login screen requiring secure authentication"
   }
 }

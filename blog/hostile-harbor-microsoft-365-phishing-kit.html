@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <title>Hostile Harbor: The Phishing Kit That Relays Your MFA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Microsoft 365 phishing kit called Hostile Harbor passed real logins and real MFA prompts straight through to Microsoft, then registered its own authenticator. What small teams should check.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://cyberalsolutions.com/blog/hostile-harbor-microsoft-365-phishing-kit.html">
+  <meta property="og:site_name" content="Cyberal Solutions">
+  <meta property="og:title" content="Hostile Harbor: The Phishing Kit That Relays Your MFA">
+  <meta property="og:description" content="Huntress tied the kit to more than 2,890 successful sign-ins. The prompt on your phone was real, and the way back in stayed behind after a password reset.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cyberalsolutions.com/blog/hostile-harbor-microsoft-365-phishing-kit.html">
+  <meta property="og:image" content="https://cyberalsolutions.com/images/blog/blog-hostile-harbor-login-screen.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hostile Harbor: The Phishing Kit That Relays Your MFA">
+  <meta name="twitter:description" content="The fake login page handed the real password to Microsoft, let the user approve the real prompt, and then left a new authenticator behind.">
+  <meta name="twitter:image" content="https://cyberalsolutions.com/images/blog/blog-hostile-harbor-login-screen.jpg">
+  <link rel="stylesheet" href="../plugins/themify-icons/themify-icons.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.min.css" media="screen">
+  <link rel="stylesheet" href="../css/custom.min.css" media="screen">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "author": {
+        "@type": "Organization",
+        "name": "Cyberal Solutions",
+        "url": "https://cyberalsolutions.com/author/"
+      },
+      "headline": "Hostile Harbor: The Phishing Kit That Relays Your MFA",
+      "description": "A Microsoft 365 phishing kit called Hostile Harbor passed real logins and real MFA prompts straight through to Microsoft, then registered its own authenticator. What small teams should check.",
+      "image": "https://cyberalsolutions.com/images/blog/blog-hostile-harbor-login-screen.jpg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cyberal Solutions",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cyberalsolutions.com/images/logo.png"
+        }
+      },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://cyberalsolutions.com/blog/hostile-harbor-microsoft-365-phishing-kit.html"
+      }
+    }
+  </script>
+  <script src="/js/include-partials.js" defer></script>
+</head>
+<body id="body">
+  <div data-include="/partials/header.html"></div>
+<section class="blog-post">
+  <div class="blog-post__header">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-sm text-primary font-semibold">Insights</p>
+        <h1>Hostile Harbor: The Phishing Kit That Relays Your MFA</h1>
+        <div class="blog-post__meta">
+          <span>Monday, December 21, 2026</span>
+          <span>By Cyberal Solutions</span>
+        </div>
+      </div>
+      <div class="blog-post__media">
+        <img src="../images/blog/blog-hostile-harbor-login-screen.jpg" alt="A dark computer screen showing a login portal that reads Authentication required above username and password fields" loading="eager">
+      </div>
+    </div>
+  </div>
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto blog-post__body">
+      <div class="post-single-content">
+        <p>Most of us have learned one rule about a stolen password: the second prompt is what saves you. A phishing kit that the security firm Huntress described this month shows how that rule breaks when the prompt on your phone is real.</p>
+        <p>The kit is called Hostile Harbor. Huntress linked it to more than 2,890 successful sign-ins across 286 Microsoft 365 identities at 265 organizations. In many of those intrusions, the attacker added a new way into the account before the victim had time to wonder why their phone buzzed.</p>
+
+        <h2>TL;DR</h2>
+        <p>Hostile Harbor is a fake Microsoft 365 login page that passes what you type straight through to Microsoft and relays the real MFA prompt to your phone. Because the prompt is genuine, approving it feels like a normal morning. Once inside, the kit registers its own authenticator app on the account, so changing the password later leaves the attacker a way back in. Huntress found the full automated takeover in 206 of the 256 incidents it reviewed. If your organization uses Microsoft 365, look through your sign-in methods for anything you did not add, prefer phishing-resistant MFA where you can, and treat a prompt you did not request as an alarm.</p>
+
+        <h2>How a real prompt ends up on your phone</h2>
+        <p>The emails look ordinary. Huntress saw them arrive from already-compromised business contacts, carrying invoices, e-signature requests, document shares, and HR updates. The links often traveled through legitimate services such as SendGrid, Google, Smartsheet, and OneDrive before landing on a page that looks like Microsoft's sign-in screen.</p>
+        <p>When you type your username and password there, the page does not store them for later. It enters them into Microsoft's real login for you, through a residential proxy near your location so the request looks local. Microsoft then does exactly what it should: it asks for the second factor. Your phone buzzes. You approve. The attacker keeps the signed-in session.</p>
+
+        <h2>Eighteen seconds, and then a new way in</h2>
+        <p>What happens next is the part worth understanding. With the session in hand, the kit opens the account's security settings and registers an authenticator of its own, typically a code-based app named something like NO_DEVICE. Huntress said the fastest follow-on sign-in came 18 seconds after the kit's first sign-in. The median was three and a half minutes.</p>
+        <p>This was not a one-day spike. Of 256 incidents Huntress analyzed, 206 followed the full automated path, and two-thirds had a new authenticator added within two hours. The campaign was first seen in September and traced back to February. In one stretch of November, a single server handled more than 800 successful logins across 90 organizations. Once inside, the attackers read mailboxes, created inbox rules to hide replies, and reached into SharePoint and Microsoft 365 admin services.</p>
+
+        <h2>Why a password reset is not enough</h2>
+        <p>This is the sentence to remember: the attacker's authenticator is a registered sign-in method. It is not a stolen password, and it is not a session that expires on its own. Resetting the password while that method is still on the account leaves the door unlocked.</p>
+        <p>Order matters. Revoke the account's active sessions and refresh tokens, remove any sign-in method you did not add, then reset the password. After that, check inbox rules, forwarding, and what has been shared.</p>
+
+        <h2>What to check this week</h2>
+        <p><strong>Open the sign-in methods list.</strong> Every Microsoft 365 user can see their own at <a href="https://aka.ms/mysignins" target="_blank" rel="noopener">aka.ms/mysignins</a>; an administrator can see everyone's in the Entra admin center. Look for authenticators and phone numbers nobody recognizes.</p>
+        <p><strong>Prefer a key to a code.</strong> Passkeys, security keys, and Windows Hello for Business are bound to a device, so a relayed code or a pushed approval is not enough to use them. Conditional Access can require one of these for administrators and for anyone who handles money or private records.</p>
+        <p><strong>Limit who can add a method.</strong> Each person who can register a new authenticator is another possible way into every account. Most small teams need only a handful of people with that ability.</p>
+        <p><strong>Take a stray prompt seriously.</strong> An MFA prompt you did not trigger usually means someone already knows your password. Report it, do not approve it, and change the password from a device you trust.</p>
+
+        <h2>The takeaway</h2>
+        <p>Hostile Harbor does not break Microsoft's sign-in process. It borrows it, which is why it works so well. The defenses that hold are the ones that make borrowing impossible: a sign-in key tied to a device rather than a code a kit can retype, and a short list of who is allowed to add methods.</p>
+        <p>If you cannot say who in your organization can add a sign-in method, that is the place to start. It is one of the things we walk through in a <a href="https://cyberalsolutions.com/?utm_source=blog&amp;utm_medium=internal&amp;utm_campaign=hostile-harbor-microsoft-365-phishing-kit#contact">free 30-minute IT review</a>.</p>
+      </div>
+        <div class="social-share pt-4">
+  <a class="resp-sharing-button__link" href="https://facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcyberalsolutions.com%2Fblog%2Fhostile-harbor-microsoft-365-phishing-kit.html" target="_blank"
+    rel="noopener" aria-label="">
+    <div class="resp-sharing-button resp-sharing-button--facebook resp-sharing-button--small">
+      <div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--solid">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4z" />
+        </svg>
+      </div>
+    </div>
+  </a>
+  <a class="resp-sharing-button__link" href="https://twitter.com/intent/tweet/?text=Hostile%20Harbor%3A%20The%20Phishing%20Kit%20That%20Relays%20Your%20MFA&amp;url=https%3A%2F%2Fcyberalsolutions.com%2Fblog%2Fhostile-harbor-microsoft-365-phishing-kit.html"
+    target="_blank" rel="noopener" aria-label="">
+    <div class="resp-sharing-button resp-sharing-button--twitter resp-sharing-button--small">
+      <div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--solid">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            d="M23.44 4.83c-.8.37-1.5.38-2.22.02.93-.56.98-.96 1.32-2.02-.88.52-1.86.9-2.9 1.1-.82-.88-2-1.43-3.3-1.43-2.5 0-4.55 2.04-4.55 4.54 0 .36.03.7.1 1.04-3.77-.2-7.12-2-9.36-4.75-.4.67-.6 1.45-.6 2.3 0 1.56.8 2.95 2 3.77-.74-.03-1.44-.23-2.05-.57v.06c0 2.2 1.56 4.03 3.64 4.44-.67.2-1.37.2-2.06.08.58 1.8 2.26 3.12 4.25 3.16C5.78 18.1 3.37 18.74 1 18.46c2 1.3 4.4 2.04 6.97 2.04 8.35 0 12.92-6.92 12.92-12.93 0-.2 0-.4-.02-.6.9-.63 1.96-1.22 2.56-2.14z" />
+        </svg>
+      </div>
+    </div>
+  </a>
+</div>
+      <div class="mt-5">
+      </div>
+    </div>
+  </div>
+</section><div data-include="/partials/footer.html"></div>
+<!-- /footer -->
+</body>
+</html>
